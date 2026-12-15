@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1080
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.preparedanimalfeedmanufacturing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1080")
+  (:iri-base "https://itonami.cloud/ns/prepared-animal-feed-manufacturing#")
+
+  (class :prepared-animal-feed-manufacturing/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-animal-feed-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-animal-feed-manufacturing/batchId)
+    (:required [:prepared-animal-feed-manufacturing/batchId :prepared-animal-feed-manufacturing/batchName :prepared-animal-feed-manufacturing/targetSpecies :prepared-animal-feed-manufacturing/plannedQuantityKg :prepared-animal-feed-manufacturing/actualQuantityKg :prepared-animal-feed-manufacturing/batchStatus :prepared-animal-feed-manufacturing/nutrientProteinPercent])
+    (:invariant "A ProductionBatch may only advance to the next ProcessPhase when all prior phases have status 'completed' and no ComplianceAudit with result")
+    (:meaning "Enforces sequential phase progression and prevents phase-skipping or retroactive phase reassignment."))
+
+  (class :prepared-animal-feed-manufacturing/RawMaterialIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-animal-feed-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-animal-feed-manufacturing/intakeId)
+    (:required [:prepared-animal-feed-manufacturing/intakeId :prepared-animal-feed-manufacturing/materialType :prepared-animal-feed-manufacturing/materialName :prepared-animal-feed-manufacturing/supplierName :prepared-animal-feed-manufacturing/quantityKg :prepared-animal-feed-manufacturing/moisturePercent :prepared-animal-feed-manufacturing/qualityPass :prepared-animal-feed-manufacturing/batchId])
+    (:invariant "A RawMaterialIntake with qualityPass=false must not be linked to any ProductionBatch that has a ProcessPhase with status 'in-progress' or 'c")
+    (:meaning "Validates that raw materials meet incoming quality-assurance thresholds before being admitted to a production batch."))
+
+  (class :prepared-animal-feed-manufacturing/ProcessPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-animal-feed-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-animal-feed-manufacturing/phaseId)
+    (:required [:prepared-animal-feed-manufacturing/phaseId :prepared-animal-feed-manufacturing/phaseName :prepared-animal-feed-manufacturing/equipmentId :prepared-animal-feed-manufacturing/operatorId :prepared-animal-feed-manufacturing/phaseStatus :prepared-animal-feed-manufacturing/steamPressureBar :prepared-animal-feed-manufacturing/dieExtrusionRate :prepared-animal-feed-manufacturing/batchId])
+    (:invariant "A ComplianceAudit record, once created, must never have its auditResult, findings, or auditorId fields modified; only new audit records may")
+    (:meaning "Ensures the compliance audit ledger is append-only and immutable once written."))
+
+  (class :prepared-animal-feed-manufacturing/ComplianceAudit
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-animal-feed-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-animal-feed-manufacturing/auditId)
+    (:required [:prepared-animal-feed-manufacturing/auditId :prepared-animal-feed-manufacturing/auditType :prepared-animal-feed-manufacturing/auditResult :prepared-animal-feed-manufacturing/findings :prepared-animal-feed-manufacturing/auditorId :prepared-animal-feed-manufacturing/auditTimestamp :prepared-animal-feed-manufacturing/remediationRequired :prepared-animal-feed-manufacturing/batchId])
+    (:invariant "A FinishedProductLogistics record with logisticsStatus 'dispatched' requires that the parent ProductionBatch has at least one ComplianceAudi")
+    (:meaning "Prevents dispatch of batches that have not passed all required compliance audits."))
+
+  (class :prepared-animal-feed-manufacturing/FinishedProductLogistics
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-animal-feed-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-animal-feed-manufacturing/logisticsId)
+    (:required [:prepared-animal-feed-manufacturing/logisticsId :prepared-animal-feed-manufacturing/packagingFormat :prepared-animal-feed-manufacturing/bagWeightKg :prepared-animal-feed-manufacturing/storageLocation :prepared-animal-feed-manufacturing/dispatchDestination :prepared-animal-feed-manufacturing/dispatchedAt :prepared-animal-feed-manufacturing/logisticsStatus :prepared-animal-feed-manufacturing/batchId])
+    (:invariant "An EquipmentMaintenance record with equipmentHealthScore below 70.0 must be created within 7 days of the last maintenance event for the same")
+    (:meaning "Tracks equipment health scores and triggers preventive maintenance scheduling when scores fall below threshold."))
+
+  (class :prepared-animal-feed-manufacturing/EquipmentMaintenance
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-animal-feed-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-animal-feed-manufacturing/maintenanceId)
+    (:required [:prepared-animal-feed-manufacturing/maintenanceId :prepared-animal-feed-manufacturing/equipmentId :prepared-animal-feed-manufacturing/maintenanceType :prepared-animal-feed-manufacturing/scheduledDate :prepared-animal-feed-manufacturing/completedDate :prepared-animal-feed-manufacturing/technicianId :prepared-animal-feed-manufacturing/equipmentHealthScore :prepared-animal-feed-manufacturing/phaseId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A scheduled or completed maintenance event for plant equipment (mixers, steam conditioners, pellet dies, coolers, metal detectors, baggers), tracking maintenance type and equipment"))
+
+  (relation :prepared-animal-feed-manufacturing/batchContainsIntake
+    (:from :prepared-animal-feed-manufacturing/ProductionBatch)
+    (:to :prepared-animal-feed-manufacturing/RawMaterialIntake)
+    (:foreign-key :prepared-animal-feed-manufacturing/batchId))
+
+  (relation :prepared-animal-feed-manufacturing/batchHasProcessPhase
+    (:from :prepared-animal-feed-manufacturing/ProductionBatch)
+    (:to :prepared-animal-feed-manufacturing/ProcessPhase)
+    (:foreign-key :prepared-animal-feed-manufacturing/batchId))
+
+  (relation :prepared-animal-feed-manufacturing/batchHasComplianceAudit
+    (:from :prepared-animal-feed-manufacturing/ProductionBatch)
+    (:to :prepared-animal-feed-manufacturing/ComplianceAudit)
+    (:foreign-key :prepared-animal-feed-manufacturing/batchId))
+
+  (relation :prepared-animal-feed-manufacturing/batchHasLogistics
+    (:from :prepared-animal-feed-manufacturing/ProductionBatch)
+    (:to :prepared-animal-feed-manufacturing/FinishedProductLogistics)
+    (:foreign-key :prepared-animal-feed-manufacturing/batchId))
+
+  (relation :prepared-animal-feed-manufacturing/processPhaseUsesEquipment
+    (:from :prepared-animal-feed-manufacturing/ProcessPhase)
+    (:to :prepared-animal-feed-manufacturing/EquipmentMaintenance)
+    (:foreign-key :prepared-animal-feed-manufacturing/phaseId))
+
+  (action :prepared-animal-feed-manufacturing/log-raw-material-intake
+    (:target :prepared-animal-feed-manufacturing/RawMaterialIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new raw-material intake event with supplier provenance, quantity, and quality-assurance results, linking it to the active production batch."))
+
+  (action :prepared-animal-feed-manufacturing/advance-batch-phase
+    (:target :prepared-animal-feed-manufacturing/ProcessPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a production batch to the next manufacturing phase (mixing → pelletizing → cooling → packaging), recording phase telemetry and operator assignment."))
+
+  (action :prepared-animal-feed-manufacturing/record-compliance-audit
+    (:target :prepared-animal-feed-manufacturing/ComplianceAudit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new compliance audit record to a production batch, capturing food-safety, metal-detector, or packaging-integrity inspection results."))
+
+  (action :prepared-animal-feed-manufacturing/dispatch-finished-product
+    (:target :prepared-animal-feed-manufacturing/FinishedProductLogistics)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates dispatch of a completed production batch, assigning packaging format, storage location, and destination for distribution."))
+
+  (action :prepared-animal-feed-manufacturing/schedule-equipment-maintenance
+    (:target :prepared-animal-feed-manufacturing/EquipmentMaintenance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a scheduled maintenance event for plant equipment, specifying maintenance type, technician assignment, and target date."))
+
+)
