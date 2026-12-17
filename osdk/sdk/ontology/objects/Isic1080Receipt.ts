@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1080SchemeEntry } from './Isic1080SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RawMaterialIntake {
+export namespace Isic1080Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'materialName'
-    | 'materialType'
-    | 'moisturePercent'
-    | 'qualityPass'
-    | 'quantityKg'
-    | 'supplierName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1080SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,45 +70,39 @@ export namespace RawMaterialIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialName'
+     *   display name: 'ReceiptId'
      */
-    readonly materialName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoisturePercent'
+     *   display name: 'RootCid'
      */
-    readonly moisturePercent: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualityPass'
+     *   display name: 'SchemeEntryId'
      */
-    readonly qualityPass: $PropType['boolean'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityKg'
+     *   display name: 'StorageBackend'
      */
-    readonly quantityKg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SupplierName'
-     */
-    readonly supplierName: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +115,44 @@ export namespace RawMaterialIntake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RawMaterialIntake, RawMaterialIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1080Receipt, Isic1080Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialIntake.Props = keyof RawMaterialIntake.Props,
-  > = $Osdk.Instance<RawMaterialIntake, OPTIONS, K>;
+    K extends keyof Isic1080Receipt.Props = keyof Isic1080Receipt.Props,
+  > = $Osdk.Instance<Isic1080Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialIntake.Props = keyof RawMaterialIntake.Props,
+    K extends keyof Isic1080Receipt.Props = keyof Isic1080Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RawMaterialIntake extends $ObjectTypeDefinition {
+export interface Isic1080Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RawMaterialIntake';
-  primaryKeyApiName: 'intakeId';
+  apiName: 'Isic1080Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RawMaterialIntake.ObjectSet;
-    props: RawMaterialIntake.Props;
-    linksType: RawMaterialIntake.Links;
-    strictProps: RawMaterialIntake.StrictProps;
-    requiredProps: 'intakeId';
-    apiName: 'RawMaterialIntake';
-    description: 'A logged intake event for a raw material (grain, protein meal, vitamin/mineral premix, medication) entering the plant, with supplier provenance and quality-assurance results.';
-    displayName: 'Raw Material Intake';
+    objectSet: Isic1080Receipt.ObjectSet;
+    props: Isic1080Receipt.Props;
+    linksType: Isic1080Receipt.Links;
+    strictProps: Isic1080Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1080Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1080.';
+    displayName: 'ISIC-1080 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,24 +160,24 @@ export interface RawMaterialIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1080SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'intakeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,45 +205,39 @@ export interface RawMaterialIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialName'
+       *   display name: 'ReceiptId'
        */
-      materialName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'RepositoryAnchorId'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoisturePercent'
+       *   display name: 'RootCid'
        */
-      moisturePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityPass'
+       *   display name: 'SchemeEntryId'
        */
-      qualityPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityKg'
+       *   display name: 'StorageBackend'
        */
-      quantityKg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SupplierName'
-       */
-      supplierName: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +250,28 @@ export interface RawMaterialIntake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RawMaterialIntake';
+    rid: 'ri.Isic1080Receipt';
     status: 'ACTIVE';
-    titleProperty: 'intakeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RawMaterialIntake = {
+export const Isic1080Receipt = {
   type: 'object',
-  apiName: 'RawMaterialIntake',
+  apiName: 'Isic1080Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'intakeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RawMaterialIntake',
+    rid: 'ri.Isic1080Receipt',
   },
-} satisfies RawMaterialIntake & { internalDoNotUseMetadata: { rid: string } } as RawMaterialIntake;
+} satisfies Isic1080Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1080Receipt;

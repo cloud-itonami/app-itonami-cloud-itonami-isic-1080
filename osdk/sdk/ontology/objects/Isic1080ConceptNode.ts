@@ -1,10 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RawMaterialIntake } from './RawMaterialIntake.js';
-import type { ProcessPhase } from './ProcessPhase.js';
-import type { ComplianceAudit } from './ComplianceAudit.js';
-import type { FinishedProductLogistics } from './FinishedProductLogistics.js';
+import type { Isic1080SchemeEntry } from './Isic1080SchemeEntry.js';
+import type { Isic1080CrosswalkEdge } from './Isic1080CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,54 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionBatch {
+export namespace Isic1080ConceptNode {
   export type PropertyKeys =
-    | 'actualQuantityKg'
-    | 'batchId'
-    | 'batchName'
-    | 'batchStatus'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nutrientProteinPercent'
-    | 'plannedQuantityKg'
-    | 'targetSpecies'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditRecords: ComplianceAudit.ObjectSet;
-    readonly intakeRecords: RawMaterialIntake.ObjectSet;
-    readonly logisticsRecord: FinishedProductLogistics.ObjectSet;
-    readonly phaseRecords: ProcessPhase.ObjectSet;
+    readonly crosswalkEdges: Isic1080CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1080SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualQuantityKg'
+     *   display name: 'CanonicalLabel'
      */
-    readonly actualQuantityKg: $PropType['double'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchName'
+     *   display name: 'ClassificationCode'
      */
-    readonly batchName: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchStatus'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchStatus: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -93,21 +91,33 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'NutrientProteinPercent'
+     *   display name: 'HierarchyDepth'
      */
-    readonly nutrientProteinPercent: $PropType['double'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedQuantityKg'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedQuantityKg: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetSpecies'
+     *   display name: 'ParentConceptCode'
      */
-    readonly targetSpecies: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,35 +133,35 @@ export namespace ProductionBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionBatch, ProductionBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1080ConceptNode, Isic1080ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
-  > = $Osdk.Instance<ProductionBatch, OPTIONS, K>;
+    K extends keyof Isic1080ConceptNode.Props = keyof Isic1080ConceptNode.Props,
+  > = $Osdk.Instance<Isic1080ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
+    K extends keyof Isic1080ConceptNode.Props = keyof Isic1080ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionBatch extends $ObjectTypeDefinition {
+export interface Isic1080ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isic1080ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionBatch.ObjectSet;
-    props: ProductionBatch.Props;
-    linksType: ProductionBatch.Links;
-    strictProps: ProductionBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'ProductionBatch';
-    description: 'A single manufacturing batch tracked from raw-material intake through mixing, pelletizing, cooling, and packaging, carrying nutrient-content data and batch-level compliance status.';
-    displayName: 'Production Batch';
+    objectSet: Isic1080ConceptNode.ObjectSet;
+    props: Isic1080ConceptNode.Props;
+    linksType: Isic1080ConceptNode.Links;
+    strictProps: Isic1080ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1080ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1080 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,45 +169,43 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditRecords: $ObjectMetadata.Link<ComplianceAudit, true>;
-      intakeRecords: $ObjectMetadata.Link<RawMaterialIntake, true>;
-      logisticsRecord: $ObjectMetadata.Link<FinishedProductLogistics, true>;
-      phaseRecords: $ObjectMetadata.Link<ProcessPhase, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1080CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1080SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualQuantityKg'
+       *   display name: 'CanonicalLabel'
        */
-      actualQuantityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchName'
+       *   display name: 'ClassificationCode'
        */
-      batchName: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchStatus'
+       *   display name: 'ConceptNodeId'
        */
-      batchStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,21 +233,33 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NutrientProteinPercent'
+       *   display name: 'HierarchyDepth'
        */
-      nutrientProteinPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedQuantityKg'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedQuantityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetSpecies'
+       *   display name: 'ParentConceptCode'
        */
-      targetSpecies: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,21 +273,21 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionBatch';
+    rid: 'ri.Isic1080ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionBatch = {
+export const Isic1080ConceptNode = {
   type: 'object',
-  apiName: 'ProductionBatch',
+  apiName: 'Isic1080ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionBatch',
+    rid: 'ri.Isic1080ConceptNode',
   },
-} satisfies ProductionBatch & { internalDoNotUseMetadata: { rid: string } } as ProductionBatch;
+} satisfies Isic1080ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1080ConceptNode;
