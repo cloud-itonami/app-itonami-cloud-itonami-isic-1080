@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1080ConceptNode } from './Isic1080ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FinishedProductLogistics {
+export namespace Isic1080CrosswalkEdge {
   export type PropertyKeys =
-    | 'bagWeightKg'
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dispatchDestination'
-    | 'dispatchedAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'logisticsId'
-    | 'logisticsStatus'
-    | 'packagingFormat'
-    | 'storageLocation'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1080ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BagWeightKg'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bagWeightKg: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,9 @@ export namespace FinishedProductLogistics {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchDestination'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dispatchDestination: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchedAt'
-     */
-    readonly dispatchedAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,27 +82,33 @@ export namespace FinishedProductLogistics {
     /**
      *   property status: active
      *
-     *   display name: 'LogisticsId'
+     *   display name: 'MappingRelation'
      */
-    readonly logisticsId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LogisticsStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly logisticsStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PackagingFormat'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly packagingFormat: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StorageLocation'
+     *   display name: 'TargetConceptCode'
      */
-    readonly storageLocation: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +124,35 @@ export namespace FinishedProductLogistics {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FinishedProductLogistics, FinishedProductLogistics.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1080CrosswalkEdge, Isic1080CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishedProductLogistics.Props = keyof FinishedProductLogistics.Props,
-  > = $Osdk.Instance<FinishedProductLogistics, OPTIONS, K>;
+    K extends keyof Isic1080CrosswalkEdge.Props = keyof Isic1080CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1080CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishedProductLogistics.Props = keyof FinishedProductLogistics.Props,
+    K extends keyof Isic1080CrosswalkEdge.Props = keyof Isic1080CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FinishedProductLogistics extends $ObjectTypeDefinition {
+export interface Isic1080CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FinishedProductLogistics';
-  primaryKeyApiName: 'logisticsId';
+  apiName: 'Isic1080CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FinishedProductLogistics.ObjectSet;
-    props: FinishedProductLogistics.Props;
-    linksType: FinishedProductLogistics.Links;
-    strictProps: FinishedProductLogistics.StrictProps;
-    requiredProps: 'logisticsId';
-    apiName: 'FinishedProductLogistics';
-    description: 'A logistics record for a completed production batch, tracking packaging format, storage location, and dispatch details for distribution to feed operations.';
-    displayName: 'Finished Product Logistics';
+    objectSet: Isic1080CrosswalkEdge.ObjectSet;
+    props: Isic1080CrosswalkEdge.Props;
+    linksType: Isic1080CrosswalkEdge.Links;
+    strictProps: Isic1080CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1080CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1080 concepts to external registries.';
+    displayName: 'ISIC-1080 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +160,30 @@ export interface FinishedProductLogistics extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1080ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'logisticsId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BagWeightKg'
+       *   display name: 'CanonicalTargetId'
        */
-      bagWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'ConceptNodeId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +193,9 @@ export interface FinishedProductLogistics extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchDestination'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dispatchDestination: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchedAt'
-       */
-      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,27 +217,33 @@ export interface FinishedProductLogistics extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LogisticsId'
+       *   display name: 'MappingRelation'
        */
-      logisticsId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogisticsStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      logisticsStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PackagingFormat'
+       *   display name: 'RepositoryAnchorId'
        */
-      packagingFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StorageLocation'
+       *   display name: 'TargetConceptCode'
        */
-      storageLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +257,21 @@ export interface FinishedProductLogistics extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FinishedProductLogistics';
+    rid: 'ri.Isic1080CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'logisticsId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FinishedProductLogistics = {
+export const Isic1080CrosswalkEdge = {
   type: 'object',
-  apiName: 'FinishedProductLogistics',
+  apiName: 'Isic1080CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'logisticsId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FinishedProductLogistics',
+    rid: 'ri.Isic1080CrosswalkEdge',
   },
-} satisfies FinishedProductLogistics & { internalDoNotUseMetadata: { rid: string } } as FinishedProductLogistics;
+} satisfies Isic1080CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1080CrosswalkEdge;
